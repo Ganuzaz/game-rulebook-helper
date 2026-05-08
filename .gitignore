@@ -43,6 +43,8 @@ output/processed/*
 output/page_images/*
 !output/page_images/.gitkeep
 output/pdfs/
+output/warcrow_pages/
+output/test_*.png
 
 # Environment variables
 .env
