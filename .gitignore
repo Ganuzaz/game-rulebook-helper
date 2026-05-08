@@ -42,7 +42,7 @@ output/processed/*
 !output/processed/.gitkeep
 output/page_images/*
 !output/page_images/.gitkeep
-output/pdfs/*
+output/pdfs/
 
 # Environment variables
 .env
