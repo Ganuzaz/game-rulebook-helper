@@ -1,0 +1,45 @@
+# Board Game Rules Assistant Configuration
+
+database:
+  # PostgreSQL connection settings
+  # These can be overridden with environment variables:
+  # DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
+  host: localhost
+  port: 5432
+  name: rulebook_assistant
+  user: postgres
+  password: postgres  # Override with DB_PASSWORD env var in production
+
+ai:
+  # AI provider for answering questions
+  # Options: anthropic, openai (future), ollama (future)
+  provider: anthropic
+  model: claude-sonnet-4-20250514
+
+  # Embedding provider for vector search
+  # Currently using OpenAI embeddings as they're high quality and fast
+  embedding_provider: openai
+  embedding_model: text-embedding-3-small
+
+search:
+  # Number of similar chunks to retrieve for each query
+  top_k: 5
+
+  # Minimum similarity score (0-1) for chunks to be considered relevant
+  similarity_threshold: 0.5
+
+processing:
+  # Directory for storing rendered page images
+  images_dir: output/page_images
+
+  # PDF processing settings (inherits from default_config.yaml)
+  chunking:
+    strategy: hybrid
+    max_chunk_size: 1000
+    min_chunk_size: 100
+
+ui:
+  # Streamlit page configuration
+  page_title: "Board Game Rules Assistant"
+  page_icon: "🎲"
+  layout: wide

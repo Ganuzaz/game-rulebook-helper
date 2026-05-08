@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Output files
+output/images/*
+!output/images/.gitkeep
+output/processed/*
+!output/processed/.gitkeep
+output/page_images/*
+!output/page_images/.gitkeep
+
+# Environment variables
+.env
+
+# Database
+pgdata/
+
+# Test files
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sample PDFs (optional - uncomment if you don't want to commit test files)
+# examples/sample_rulebooks/*.pdf
+
+# Temporary files
+*.tmp
+*.log

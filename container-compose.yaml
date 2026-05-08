@@ -1,0 +1,18 @@
+# Apple Container configuration for PostgreSQL with pgvector
+# Usage: container run --config container-compose.yaml
+
+name: rulebook-db
+image: pgvector/pgvector:pg16
+
+env:
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  POSTGRES_DB: rulebook_assistant
+
+ports:
+  - host: 5432
+    container: 5432
+
+volumes:
+  - name: pgdata
+    path: /var/lib/postgresql/data

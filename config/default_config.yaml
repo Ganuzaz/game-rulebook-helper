@@ -1,0 +1,46 @@
+# Default configuration for rulebook processor
+
+chunking:
+  strategy: rulebook  # Optimized for board game rulebooks
+  chunk_size: 512
+  chunk_overlap: 50
+  respect_paragraphs: true
+  respect_sections: true
+  max_chunk_size: 1500  # Increased to accommodate grouped content
+  min_chunk_size: 20
+  detect_headers: true
+  header_font_threshold: 1.2
+  # Rulebook-specific settings
+  group_lists: true  # Group consecutive bullet points together
+  attach_headers: true  # Attach section headers to their content
+  detect_rules: true  # Detect numbered rules (1., Step 1:, etc.)
+  detect_examples: true  # Detect example text and attach to rules
+  max_list_items: 10  # Maximum items to group in a list
+
+ocr:
+  enabled: true
+  provider: tesseract  # 'tesseract' (free, local) or 'claude-vision' (better quality, costs API credits)
+  preprocess: true  # Apply image preprocessing for better results
+  min_text_threshold: 50  # Pages with less text than this trigger OCR
+  zoom: 2.0  # Render zoom (higher = better quality, slower)
+
+images:
+  extract_images: true
+  output_dir: output/images
+  image_format: png
+  jpeg_quality: 95
+  min_width: 50
+  min_height: 50
+  dpi: 150
+  detect_diagrams: false
+  detect_decorative: false
+
+output:
+  output_dir: output/processed
+  save_json: true
+  save_pickle: false
+  pretty_print: true
+  use_timestamp: true
+
+extract_tables: true
+preserve_formatting: false
